@@ -1,13 +1,19 @@
 {
-  "name": "backend",
+  "name": "shift-assignment-management-backend",
   "version": "1.0.0",
-  "description": "",
-  "main": "node.js",
+  "description": "Express and MongoDB API for shift scheduling",
+  "main": "src/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node src/server.js",
+    "test": "node --test"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.2"
+  },
   "type": "commonjs"
 }

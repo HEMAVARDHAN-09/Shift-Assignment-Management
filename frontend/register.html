@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Create staff account | Shift Assignment Management</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/auth.js" defer></script>
+  </head>
+  <body class="auth-page">
+    <main class="auth-card">
+      <a class="brand" href="/" aria-label="Shift Assignment Management home">
+        <span class="brand-mark">S</span>
+        <span><strong>Shiftboard</strong><small>SHIFT ASSIGNMENT MANAGEMENT</small></span>
+      </a>
+      <div class="auth-heading">
+        <p class="eyebrow">JOIN YOUR TEAM</p>
+        <h1>Create a staff account</h1>
+        <p>Register to view shifts assigned to you.</p>
+      </div>
+      <form id="register-form" class="form-stack">
+        <label>Full name
+          <input name="name" type="text" autocomplete="name" maxlength="100" required />
+        </label>
+        <label>Email address
+          <input name="email" type="email" autocomplete="email" required />
+        </label>
+        <label>Password
+          <input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required />
+        </label>
+        <label>Confirm password
+          <input name="confirmPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" required />
+        </label>
+        <button class="button button-primary" type="submit">Create account</button>
+      </form>
+      <p class="form-message" id="auth-message" role="status" aria-live="polite"></p>
+      <p class="auth-switch">Already registered? <a href="/">Sign in</a></p>
+    </main>
+  </body>
+</html>

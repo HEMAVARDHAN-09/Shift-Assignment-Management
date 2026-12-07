@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard | Shift Assignment Management</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/dashboard.js" defer></script>
+  </head>
+  <body class="dashboard-page">
+    <header class="app-header">
+      <a class="brand" href="/dashboard.html">
+        <span class="brand-mark">S</span>
+        <span><strong>Shiftboard</strong><small>SHIFT ASSIGNMENT MANAGEMENT</small></span>
+      </a>
+      <div class="account-controls">
+        <span id="account-label" class="account-label"></span>
+        <button class="button button-secondary" id="logout-button" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <main class="dashboard-main">
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <section id="manager-dashboard" hidden>
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">MANAGER WORKSPACE</p>
+            <h1>Schedule and assign shifts</h1>
+            <p>Create shifts, manage coverage, and review assignments.</p>
+          </div>
+        </div>
+
+        <div class="manager-grid">
+          <section class="panel">
+            <h2 id="shift-form-title">Create a shift</h2>
+            <form id="shift-form" class="form-stack">
+              <input name="shiftId" type="hidden" />
+              <label>Shift title
+                <input name="title" type="text" maxlength="120" required />
+              </label>
+              <label>Department
+                <input name="department" type="text" maxlength="100" required />
+              </label>
+              <div class="form-row">
+                <label>Starts
+                  <input name="startTime" type="datetime-local" required />
+                </label>
+                <label>Ends
+                  <input name="endTime" type="datetime-local" required />
+                </label>
+              </div>
+              <div class="button-row">
+                <button class="button button-primary" id="save-shift-button" type="submit">Create shift</button>
+                <button class="button button-secondary" id="cancel-edit-button" type="button" hidden>Cancel edit</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="panel">
+            <h2>Assign a shift</h2>
+            <form id="assignment-form" class="form-stack">
+              <label>Shift
+                <select name="shiftId" required>
+                  <option value="">Select a shift</option>
+                </select>
+              </label>
+              <label>Staff member
+                <select name="staffId" required>
+                  <option value="">Select staff</option>
+                </select>
+              </label>
+              <button class="button button-primary" type="submit">Assign shift</button>
+            </form>
+            <p class="form-hint">Assigning a covered shift to another staff member reassigns it, subject to the overlap rule.</p>
+          </section>
+        </div>
+
+        <section class="panel data-panel">
+          <div class="panel-title-row"><div><h2>Shifts</h2><p>Create, edit, or remove scheduled shifts.</p></div></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>SHIFT</th><th>DEPARTMENT</th><th>START</th><th>END</th><th>ASSIGNED STAFF</th><th>ACTIONS</th></tr></thead>
+              <tbody id="manager-shifts"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel data-panel">
+          <div class="panel-title-row"><div><h2>All assignments</h2><p>Current staff coverage for every shift.</p></div></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>SHIFT</th><th>TIME</th><th>STAFF MEMBER</th><th>ASSIGNED BY</th><th>ACTION</th></tr></thead>
+              <tbody id="manager-assignments"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section id="staff-dashboard" hidden>
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">STAFF WORKSPACE</p>
+            <h1>My assigned shifts</h1>
+            <p>Review the shifts your manager has assigned to you.</p>
+          </div>
+        </div>
+        <section class="panel data-panel">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>SHIFT</th><th>DEPARTMENT</th><th>START</th><th>END</th></tr></thead>
+              <tbody id="staff-assignments"></tbody>
+            </table>
+          </div>
+          <p class="empty-message" id="staff-empty" hidden>You do not have any assigned shifts yet.</p>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
