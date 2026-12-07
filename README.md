@@ -4,6 +4,8 @@ A full-stack shift scheduling application. Managers create and manage shifts, as
 
 The backend rejects an assignment if that staff member already has a shift that overlaps in time. It also checks shift edits that would create an overlap. Transactions and a per-staff schedule revision protect this rule when concurrent assignment requests are made.
 
+![Shift flow and collection diagram](docs/shift_flow_collection_diagram.svg)
+
 ## 1. Project structure
 
 ```text
@@ -21,6 +23,8 @@ frontend/
   auth.js          Login and registration requests
   dashboard.js     Manager and staff workflows
   styles.css       Frontend styling
+docs/
+  shift_flow_collection_diagram.svg
 .env.example       Configuration template
 index.js           Server entry point
 ```
